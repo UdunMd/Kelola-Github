@@ -1,0 +1,119 @@
+package com.udun.github
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.ImageButton
+import android.widget.ListView
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+
+class ReposActivity : BaseActivity() {
+
+    private var repos: List<Repo> = emptyList()
+    private lateinit var list: ListView
+    private lateinit var empty: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (!Api.loggedIn) { goLogin(); return }
+        setContentView(R.layout.activity_repos)
+
+        list = findViewById(R.id.list)
+        empty = findViewById(R.id.empty)
+        list.emptyView = empty
+        findViewById<TextView>(R.id.userLabel).text = "Login sebagai @${Api.userLogin}"
+
+        list.setOnItemClickListener { _, _, pos, _ -> open(repos[pos]) }
+        list.setOnItemLongClickListener { _, _, pos, _ -> repoMenu(repos[pos]); true }
+
+        findViewById<ImageButton>(R.id.newRepoBtn).setOnClickListener { newRepo() }
+        findViewById<ImageButton>(R.id.chatBtn).setOnClickListener {
+            startActivity(Intent(this, ChatActivity::class.java))
+        }
+        findViewById<ImageButton>(R.id.logoutBtn).setOnClickListener {
+            confirm("Keluar", "Session di server dihapus dan kamu harus masukin GitHub token lagi.", "Keluar") {
+                task(work = { Api.logout() }, done = { goLogin() })
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (Api.loggedIn) load()
+    }
+
+    private fun load() {
+        task(work = { Api.repos() }, done = { r ->
+            repos = r
+            list.adapter = RepoAdapter(r)
+        })
+    }
+
+    private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
+
+    private inner class RepoAdapter(private val data: List<Repo>) :
+        ArrayAdapter<Repo>(this@ReposActivity, 0, data) {
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val v = convertView ?: layoutInflater.inflate(R.layout.item_repo, parent, false)
+            val r = data[position]
+            v.findViewById<TextView>(R.id.chapter).text = "#" + (position + 1).toString().padStart(2, '0')
+            v.findViewById<TextView>(R.id.name).text = r.name
+            v.findViewById<TextView>(R.id.sub).text = r.fullName
+            val chip = v.findViewById<TextView>(R.id.chip)
+            if (r.isPrivate) {
+                chip.text = "PRIVAT"
+                chip.setBackgroundResource(R.drawable.bg_chip_ink)
+                chip.setTextColor(getColor(R.color.white))
+            } else {
+                chip.text = "PUBLIK"
+                chip.setBackgroundResource(R.drawable.bg_chip_line)
+                chip.setTextColor(getColor(R.color.ink))
+            }
+            chip.setPadding(dp(8), dp(3), dp(8), dp(3))
+            return v
+        }
+    }
+
+    private fun open(r: Repo) {
+        val i = Intent(this, BrowseActivity::class.java)
+        i.putExtra("owner", r.owner)
+        i.putExtra("name", r.name)
+        startActivity(i)
+    }
+
+    private fun repoMenu(r: Repo) {
+        iconMenu(
+            r.fullName,
+            listOf(R.drawable.ic_folder to "Buka", R.drawable.ic_trash to "Hapus repo permanen"),
+        ) { which ->
+            if (which == 0) open(r) else deleteRepo(r)
+        }.show()
+    }
+
+    private fun deleteRepo(r: Repo) {
+        askText(
+            "Hapus repo PERMANEN",
+            r.name,
+            message = "Semua file + riwayat commit ilang dan ga bisa dibalikin. Ketik nama repo persis: ${r.name}\n" +
+                "(Token butuh scope delete_repo.)",
+        ) { typed ->
+            if (typed != r.name) { toast("Nama repo ga cocok, batal"); return@askText }
+            task(work = { Api.deleteRepo(r) }, done = { toast("Repo ${r.name} dihapus"); load() })
+        }
+    }
+
+    private fun newRepo() {
+        askText("Repo baru", "nama-repo") { name ->
+            if (name.isEmpty()) return@askText
+            iconMenu(
+                "Jenis repo",
+                listOf(R.drawable.ic_lock to "Privat", R.drawable.ic_globe to "Publik"),
+            ) { which ->
+                task(work = { Api.createRepo(name, which == 0) }, done = { toast("Repo $name dibuat"); load() })
+            }.show()
+        }
+    }
+}
