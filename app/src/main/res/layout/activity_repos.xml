@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_ink"
+                android:fontFamily="sans-serif-black"
+                android:paddingStart="10dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="3dp"
+                android:text="DASHBOARD"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-black"
+                android:maxLines="1"
+                android:text="リポジトリ"
+                android:textColor="@color/accent"
+                android:textSize="12sp" />
+
+            <ImageButton
+                android:id="@+id/infoBtn"
+                style="@style/Manga.IconButton.Paper"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Informasi aplikasi"
+                android:src="@drawable/ic_info" />
+
+            <ImageButton
+                android:id="@+id/chatBtn"
+                style="@style/Manga.IconButton.Paper"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Chat global"
+                android:src="@drawable/ic_chat" />
+
+            <ImageButton
+                android:id="@+id/logoutBtn"
+                style="@style/Manga.IconButton.Paper"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Keluar"
+                android:src="@drawable/ic_logout" />
+
+            <ImageButton
+                android:id="@+id/newRepoBtn"
+                style="@style/Manga.IconButton"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:contentDescription="Repo baru"
+                android:src="@drawable/ic_add" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif-black"
+            android:text="REPO SAYA"
+            android:textColor="@color/ink"
+            android:textSize="34sp" />
+
+        <View
+            android:layout_width="56dp"
+            android:layout_height="5dp"
+            android:layout_marginTop="2dp"
+            android:background="@color/accent" />
+
+        <TextView
+            android:id="@+id/userLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_chip_line"
+            android:fontFamily="monospace"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/ink"
+            android:textSize="12sp" />
+
+        <!-- Pintasan: grid 2 baris x 2 kolom. Semua tombol sejajar rapi.
+             (Sebelumnya baris kedua ada di LUAR LinearLayout horizontal, jadi tombolnya
+             berubah jadi lebar 0 dan daftar repo terdorong jauh ke bawah.) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/reportBtn"
+                style="@style/Manga.Button.Paper.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_report"
+                android:drawableTint="@color/ink"
+                android:drawablePadding="6dp"
+                android:text="LAPORAN" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/historyBtn"
+                style="@style/Manga.Button.Paper.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_history"
+                android:drawableTint="@color/ink"
+                android:drawablePadding="6dp"
+                android:text="RIWAYAT" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/vercelBtn"
+                style="@style/Manga.Button.Paper.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_vercel"
+                android:drawableTint="@color/ink"
+                android:drawablePadding="6dp"
+                android:text="VERCEL · ENV &amp; LOG" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/actionsBtn"
+                style="@style/Manga.Button.Paper.Small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_actions"
+                android:drawableTint="@color/ink"
+                android:drawablePadding="6dp"
+                android:text="ACTIONS · LOG" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/ink"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:listSelector="@android:color/transparent"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp" />
+
+        <TextView
+            android:id="@+id/empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="32dp"
+            android:background="@drawable/bg_bubble"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:padding="22dp"
+            android:text="Belum ada repo!\nTekan + di pojok kanan atas.\n(Tahan lama repo = buka, Vercel, atau hapus)"
+            android:textColor="@color/ink" />
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Keamanan jaringan (dipakai Android 7+; menimpa android:usesCleartextTraffic di manifest):
+
+  1. Aturan dasar: HTTPS SAJA (cleartextTrafficPermitted="false") dan hanya CA bawaan SISTEM
+     yang dipercaya. CA buatan user / proxy sniffing (Burp, mitmproxy, Charles) TIDAK dipercaya,
+     jadi trafik tidak bisa disadap lewat proxy Wi-Fi.
+  2. Pengecualian SATU-satunya: server fallback di Config.SERVER_URL (http://89.144.30.51:4021).
+     Kalau kamu ganti alamat server HTTP, ganti juga baris <domain> di bawah supaya koneksinya
+     tidak diblok.
+  3. Kalau API kamu sudah HTTPS: hapus blok <domain-config> HTTP SERVER dan wajib pertimbangkan
+     certificate pinning (template di bawah).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- HTTP SERVER: satu-satunya host yang boleh cleartext (alamat server fallback di Config.SERVER_URL).
+         Ganti IP ini kalau alamat server HTTP kamu berubah. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">89.144.30.51</domain>
+    </domain-config>
+
+    <!-- OPSIONAL tapi disarankan: certificate pinning ke domain API kamu.
+         1) Ambil pin:  openssl s_client -connect API.DOMAINKAMU.COM:443 -servername API.DOMAINKAMU.COM </dev/null 2>/dev/null \
+                         | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der \
+                         | openssl dgst -sha256 -binary | openssl enc -base64
+         2) Pakai pin sertifikat PERANTARA (intermediate) + 1 pin cadangan, bukan leaf, supaya ga mati saat sertifikat diperpanjang.
+         3) Buka komentar di bawah, ganti domain & pin, naikkan versionCode.
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">API.DOMAINKAMU.COM</domain>
+        <pin-set expiration="2028-12-31">
+            <pin digest="SHA-256">GANTI_PIN_UTAMA=</pin>
+            <pin digest="SHA-256">GANTI_PIN_CADANGAN=</pin>
+        </pin-set>
+    </domain-config>
+    -->
+</network-security-config>
